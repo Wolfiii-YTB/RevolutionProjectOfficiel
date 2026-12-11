@@ -791,8 +791,8 @@ html[data-theme="light"] .launch-page {
   --rv-text: #1d1d1f;
   --rv-muted: #5c5c64;
   --rv-faint: #6e6e73;
-  --rv-accent: #4f8f0e;
-  --rv-accent-strong: #6cae16;
+  --rv-accent: #3e730a;
+  --rv-accent-strong: #4b8610;
   --rv-accent-ink: #ffffff;
   --rv-accent-soft: rgba(108, 174, 22, .13);
   --rv-blue: #007aff;
@@ -831,7 +831,8 @@ body.launch-page {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
-html[data-theme="light"] body.launch-page { background: var(--rv-bg); }
+html[data-theme="light"] body.launch-page,
+html[data-theme="dark"] body.launch-page { background: var(--rv-bg); color: var(--rv-text); }
 
 .launch-page :where(h1, h2, h3, h4, h5, h6) {
   font-family: var(--rv-font) !important;
@@ -860,7 +861,7 @@ html[data-theme="light"] .launch-page h1 em,
 html[data-theme="light"] .launch-page h2 em,
 html[data-theme="light"] .launch-page h3 em,
 html[data-theme="light"] .launch-page h4 em {
-  background: linear-gradient(105deg, #4f8f0e 4%, #2f7d1f 50%, #0a7f6b 100%) !important;
+  background: linear-gradient(105deg, #3e730a 4%, #2f7d1f 50%, #0a7f6b 100%) !important;
   -webkit-background-clip: text !important;
   background-clip: text !important;
 }
