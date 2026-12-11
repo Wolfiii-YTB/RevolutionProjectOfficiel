@@ -1747,11 +1747,22 @@ body.launch-page > main.launch-main > .launch-content > h1 { line-height: .98 !i
 .launch-page .milestone-meta { color: var(--rv-faint) !important; }
 .launch-page .milestone-meta span { color: var(--rv-accent) !important; }
 .launch-page .progress-back {
+  display: inline-flex;
+  align-items: center;
   min-height: 46px;
+  margin-top: 26px;
+  padding: 8px 18px;
+  border: 1px solid var(--rv-line);
+  border-radius: 999px;
+  background: var(--rv-card);
   color: var(--rv-muted) !important;
-  transition: color .2s;
+  transition: color .2s, border-color .2s, background .2s;
 }
-.launch-page .progress-back:hover { color: var(--rv-text) !important; }
+.launch-page .progress-back:hover {
+  color: var(--rv-text) !important;
+  border-color: var(--rv-line-strong);
+  background: var(--rv-card-strong);
+}
 .launch-page .progression-public { padding: 26px 26px 14px; }
 .launch-page .progression-public-heading { border-bottom: 1px solid var(--rv-line); }
 .launch-page .progression-public-heading h2 {
