@@ -138,10 +138,23 @@ revoke all on public.analytics_events from anon, authenticated;
 grant select on public.analytics_events to authenticated;
 -- The Edge Function upserts each page visit: it inserts at consent time,
 -- then updates the same event with the final active duration on page exit.
-grant insert, update on public.analytics_events to service_role;
+-- SELECT is also granted because an upsert may need to read the conflicting row.
+grant usage on schema public to service_role;
+grant select, insert, update on public.analytics_events to service_role;
 drop policy if exists "Only listed admin can read analytics" on public.analytics_events;
 create policy "Only listed admin can read analytics" on public.analytics_events
   for select to authenticated using ((select private.is_site_admin()));
+-- Explicit service_role policies: harmless when service_role bypasses RLS,
+-- required when a project enforces RLS on every role.
+drop policy if exists "Service role can read analytics" on public.analytics_events;
+create policy "Service role can read analytics" on public.analytics_events
+  for select to service_role using (true);
+drop policy if exists "Service role can insert analytics" on public.analytics_events;
+create policy "Service role can insert analytics" on public.analytics_events
+  for insert to service_role with check (true);
+drop policy if exists "Service role can update analytics" on public.analytics_events;
+create policy "Service role can update analytics" on public.analytics_events
+  for update to service_role using (true) with check (true);
 
 create or replace function public.prune_analytics_events()
 returns trigger language plpgsql security definer set search_path = '' as $$

@@ -63,7 +63,22 @@ Deno.serve(async (request) => {
   // overwrote RV_ANALYTICS_SECRET_KEY with an empty injected-key value whenever
   // SUPABASE_SECRET_KEYS existed, which made valid deployments return 503.
   const serviceKey = Deno.env.get('RV_ANALYTICS_SECRET_KEY') || injectedSecretKey || Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
-  if (!projectUrl || !serviceKey) return new Response('Analytics is not configured', { status: 503, headers: corsHeaders });
+  // A publishable/anon key can never write analytics: reject it with an
+  // explicit hint instead of a confusing "permission denied" from PostgREST.
+  let keyRole = '';
+  try {
+    const segment = serviceKey.split('.')[1] || '';
+    const payload = JSON.parse(atob(segment.replace(/-/g, '+').replace(/_/g, '/')));
+    keyRole = String(payload.role || '');
+  } catch {}
+  const keyIsPublishable = serviceKey.startsWith('sb_publishable_') || keyRole === 'anon';
+  if (!projectUrl || !serviceKey || keyIsPublishable) {
+    console.error('Analytics is not configured with a server secret key');
+    return new Response(JSON.stringify({
+      error: 'Analytics is not configured',
+      hint: 'La clé serveur des statistiques doit être une clé secrète (sb_secret_…) ou service_role, jamais une clé publishable/anon.',
+    }), { status: 503, headers: { ...corsHeaders, 'Content-Type': 'application/json; charset=utf-8' } });
+  }
 
   let country = 'Inconnue';
   let region = '';

@@ -54,6 +54,12 @@ Le site démarre avec son contenu par défaut et des listes publiques vides. Les
 
 Le journal consigne le compte administrateur, la date et les rubriques modifiées, sans conserver le contenu des champs. La bannière permet de personnaliser trois catégories : fonctionnement essentiel (toujours actif pour retenir les choix), statistiques facultatives (IP, pages, temps actif et estimation de localisation par IPWho) et contenus YouTube externes (miniatures, photo de chaîne et lecteur). Les contenus YouTube ne sont chargés qu’après activation de cette catégorie ; les liens directs s’ouvrent uniquement à la demande. Les choix peuvent être modifiés depuis le bas de page et restent mémorisés six mois dans le stockage local du navigateur. Les événements statistiques RV sont visibles uniquement aux admins et purgés après 90 jours au prochain enregistrement ; la localisation déjà mesurée est réutilisée pour éviter des appels GeoIP répétés. Supabase peut aussi traiter l’IP dans ses journaux techniques d’hébergement, indépendamment des statistiques. `privacy.html` explique les données, les services et les droits ; `conditions.html` présente les conditions d’utilisation ; `mentions-legales.html` affiche les informations de l’éditeur communiquées par l’équipe.
 
+### Si la bannière affiche « Échec d’envoi des statistiques » (503)
+
+1. Exécute [`supabase/fix-analytics-permissions.sql`](supabase/fix-analytics-permissions.sql) dans **Supabase → SQL Editor**. Le script redonne à `service_role` les droits SELECT/INSERT/UPDATE sur `analytics_events`, ajoute des règles RLS explicites pour ce rôle et termine par un diagnostic : toutes les colonnes doivent être `true`.
+2. Vérifie les secrets de la fonction Edge : si `RV_ANALYTICS_SECRET_KEY` est défini, il doit contenir une clé secrète `sb_secret_…` ou l’ancienne clé `service_role` (jamais `sb_publishable_…`). `SITE_ORIGINS` doit contenir l’origine exacte du site public.
+3. Redéploie la fonction avec la commande de l’étape 7, recharge la page, puis réessaie. Le message détaillé reste affiché en bas de la bannière de consentement ; il disparaît après un envoi réussi.
+
 
 ## Soutien par virement direct
 
