@@ -2116,7 +2116,15 @@ html[data-theme="light"] .launch-page .analytics-consent .analytics-choice-list 
 .admin-site .workspace-metric {
   border-radius: 14px;
 }
-.admin-site .login-screen { box-shadow: 0 24px 60px rgba(30, 40, 50, .12); }
+.admin-site .login-screen {
+  border: 1px solid var(--lg-edge);
+  border-radius: 28px;
+  background: var(--lg-surface);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  backdrop-filter: blur(24px) saturate(150%);
+  box-shadow: var(--lg-shadow), 0 24px 60px rgba(30, 40, 50, .12);
+}
+html[data-theme="dark"] .admin-site .login-screen { background: var(--lg-surface); }
 .admin-site .workspace-metric strong { letter-spacing: -.03em; }
 .admin-site .edit-section-title h2,
 .admin-site .workspace-panel-heading h3 { letter-spacing: -.03em; }
